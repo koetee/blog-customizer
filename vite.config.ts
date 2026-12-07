@@ -12,7 +12,7 @@ export default defineConfig({
       typescript: true,
     }),
     react(),
-    readableClassnames(),
+    readableClassnames({ separator: { beforeClassName: '-module__' } }),
     sassDts({
       enabledMode: ['development'],
       esmExport: true,

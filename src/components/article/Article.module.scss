@@ -6,15 +6,26 @@
 	row-gap: 24px;
 	max-width: var(--container-width, auto);
 	margin: 0 auto;
-	padding: 72px 0 144px;
+	padding: 90px 0;
 }
 
 .titleDescription {
-	max-width: 550px;
+	max-width: 684px;
 }
 
 .image {
 	width: 100%;
-	height: auto;
+	height: min(62.5cqw, 1000px);
 	margin-top: 26px;
+	object-fit: cover;
+}
+
+.image_wide {
+	width: min(100cqw, 1600px);
+}
+
+.body {
+	display: grid;
+	row-gap: 18px;
+	width: 100%;
 }
