@@ -1,4 +1,4 @@
-import { contentWidthArr, defaultArticleState } from '@/constants/articleProps.ts';
+import { defaultArticleState } from '@/constants/articleProps.ts';
 import { clsx } from 'clsx';
 import { useState } from 'react';
 
@@ -6,15 +6,14 @@ import { ArticleParamsForm } from '@components/article-params-form';
 
 import { Article } from '../article/Article';
 
+import type { ArticleStateType } from '@/constants/articleProps.ts';
 import type { CSSProperties } from 'react';
-import type { ArticleStateType } from 'src/constants/articleProps';
 
 import styles from './index.module.scss';
 
 export const App = (): React.JSX.Element => {
   const [articleSettings, setArticleSettings] =
     useState<ArticleStateType>(defaultArticleState);
-  const isWide = articleSettings.contentWidth.value === contentWidthArr[0].value;
 
   return (
     <main
@@ -30,7 +29,7 @@ export const App = (): React.JSX.Element => {
       }
     >
       <ArticleParamsForm onApply={setArticleSettings} />
-      <Article isWide={isWide} />
+      <Article />
     </main>
   );
 };

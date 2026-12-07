@@ -6,22 +6,17 @@
 	row-gap: 24px;
 	max-width: var(--container-width, auto);
 	margin: 0 auto;
-	padding: 90px 0;
+	padding: 72px 0 144px;
 }
 
 .titleDescription {
-	max-width: 684px;
+	max-width: 550px;
 }
 
 .image {
 	width: 100%;
-	height: min(62.5cqw, 1000px);
+	height: auto;
 	margin-top: 26px;
-	object-fit: cover;
-}
-
-.image_wide {
-	width: min(100cqw, 1600px);
 }
 
 .body {

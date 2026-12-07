@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   backgroundColors,
   contentWidthArr,
@@ -8,6 +8,7 @@ import {
   fontFamilyOptions,
   fontSizeOptions,
 } from 'src/constants/articleProps';
+import { useOutsideClickClose } from 'src/hooks/useOutsideClickClose';
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { RadioGroup } from 'src/ui/radio-group';
@@ -27,29 +28,19 @@ type ArticleParamsFormProps = {
 export const ArticleParamsForm = ({
   onApply,
 }: ArticleParamsFormProps): React.JSX.Element => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [draftSettings, setDraftSettings] =
     useState<ArticleStateType>(defaultArticleState);
   const settingsRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleOutsideClick = (event: MouseEvent): void => {
-      if (event.target instanceof Node && !settingsRef.current?.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('click', handleOutsideClick, true);
-
-    return (): void => {
-      document.removeEventListener('click', handleOutsideClick, true);
-    };
-  }, [isOpen]);
+  useOutsideClickClose({
+    isOpen: isSidebarOpen,
+    rootRef: settingsRef,
+    onChange: setIsSidebarOpen,
+  });
 
   const togglePanel = (): void => {
-    setIsOpen((wasOpen) => !wasOpen);
+    setIsSidebarOpen((wasOpen) => !wasOpen);
   };
 
   const updateDraft = (field: keyof ArticleStateType, option: OptionType): void => {
@@ -69,8 +60,10 @@ export const ArticleParamsForm = ({
 
   return (
     <div className={styles.settings} ref={settingsRef}>
-      <ArrowButton isOpen={isOpen} onClick={togglePanel} />
-      <aside className={clsx(styles.container, { [styles.container_open]: isOpen })}>
+      <ArrowButton isOpen={isSidebarOpen} onClick={togglePanel} />
+      <aside
+        className={clsx(styles.container, { [styles.container_open]: isSidebarOpen })}
+      >
         <form className={styles.form} onSubmit={handleSubmit} onReset={handleReset}>
           <Text as="h2" size={31} weight={800} uppercase>
             Задайте параметры

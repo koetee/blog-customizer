@@ -5,11 +5,7 @@ import { Text } from 'src/ui/text';
 
 import styles from './Article.module.scss';
 
-type ArticleProps = {
-  isWide: boolean;
-};
-
-export const Article = ({ isWide }: ArticleProps): React.JSX.Element => {
+export const Article = (): React.JSX.Element => {
   return (
     <article className={clsx(styles.article)}>
       <Text as="h1" size={45} weight={800} align="center" uppercase dynamicLite>
@@ -20,11 +16,7 @@ export const Article = ({ isWide }: ArticleProps): React.JSX.Element => {
           Примитивист Фиштр расписывает новый бюджетный авиалайнер
         </Text>
       </div>
-      <img
-        className={clsx(styles.image, { [styles.image_wide]: isWide })}
-        src={plane}
-        alt="Картинка самолета"
-      />
+      <img className={styles.image} src={plane} alt="Картинка самолета" />
       <Text as="p" dynamic size={18} fontStyle="italic" align="center">
         Фото: Hans-Peter Gauster , &quot;Bombardier CSeries CS300 HB-JCA&quot; © 2017 CC
         BY-SA 2.0
